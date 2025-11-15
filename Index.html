@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Events - One Page Website</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+        body{background:#f0f2f5;}
+
+        /* Header */
+        header{
+            background:linear-gradient(45deg,#ff4e50,#f9d423);
+            padding:20px;color:white;display:flex;
+            justify-content:space-between;align-items:center;
+            box-shadow:0 4px 12px rgba(0,0,0,0.2);position:fixed;width:100%;
+            top:0;z-index:100;
+        }
+        nav a{color:white;margin-left:20px;text-decoration:none;font-weight:500;}
+
+        /* Hero */
+        #hero{
+            padding:140px 20px 80px;text-align:center;
+            background:linear-gradient(135deg,#667eea,#764ba2);color:white;
+            border-bottom-left-radius:50px;border-bottom-right-radius:50px;
+        }
+        #hero h2{font-size:40px;font-weight:800;}
+        #hero button{
+            margin-top:20px;padding:12px 25px;font-size:18px;
+            background:#ffdd00;color:#333;border:none;border-radius:8px;
+            cursor:pointer;font-weight:600;
+        }
+
+        /* Cards */
+        .card{
+            background:white;padding:20px;margin:15px auto;border-radius:12px;
+            max-width:700px;box-shadow:0 4px 12px rgba(0,0,0,0.1);
+            transition:0.3s;border-left:8px solid #667eea;cursor:pointer;
+        }
+        .card:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(0,0,0,0.2);}
+        .card h3{font-size:24px;}
+
+        /* Common Page Styling */
+        .page{
+            display:none;padding:120px 20px;text-align:center;
+        }
+        .page h1{font-size:36px;margin-bottom:20px;}
+        .page p{max-width:800px;margin:auto;font-size:18px;}
+
+        /* Footer */
+        footer{
+            background:linear-gradient(45deg,#ff4e50,#f9d423);
+            color:white;padding:30px;text-align:center;margin-top:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Rainbow Events</h1>
+        <nav>
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('wedding')">Wedding</a>
+            <a href="#" onclick="showPage('corporate')">Corporate</a>
+            <a href="#" onclick="showPage('birthday')">Birthday</a>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page" style="display:block;">
+        
+        <section id="hero">
+            <h2>We Make Your Moments Magical</h2>
+            <p>Colorful. Creative. Memorable.</p>
+            <button onclick="alert('Booking Coming Soon!')">Book Now</button>
+        </section>
+
+        <section id="services" style="padding:50px 20px;">
+            <h2 style="text-align:center;font-size:32px;margin-bottom:25px;color:#444;">Our Services</h2>
+
+            <div class="card" onclick="showPage('wedding')">
+                <h3>💍 Wedding Planning</h3>
+                <p>Beautiful decorations, theme weddings, photography & full management.</p>
+            </div>
+
+            <div class="card" onclick="showPage('corporate')">
+                <h3>🏢 Corporate Events</h3>
+                <p>Conferences, seminars, annual meets & corporate celebrations.</p>
+            </div>
+
+            <div class="card" onclick="showPage('birthday')">
+                <h3>🎉 Birthday Parties</h3>
+                <p>Kids, adults, surprise parties with decoration & entertainment.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- WEDDING PAGE -->
+    <div id="wedding" class="page" style="background:#ffe9ec;">
+        <h1 style="color:#d40055;">💍 Wedding Planning</h1>
+        <p>
+            ✔ Theme weddings <br>
+            ✔ Venue decoration <br>
+            ✔ Makeup & styling <br>
+            ✔ Photography & videography <br>
+            ✔ Stage decoration <br>
+            ✔ Catering services <br><br>
+            We make your special day truly magical!
+        </p>
+        <br><button onclick="showPage('home')">⬅ Back to Home</button>
+    </div>
+
+    <!-- CORPORATE PAGE -->
+    <div id="corporate" class="page" style="background:#e3f2ff;">
+        <h1 style="color:#0056b3;">🏢 Corporate Event Management</h1>
+        <p>
+            ✔ Conferences <br>
+            ✔ Product launches <br>
+            ✔ Business meets <br>
+            ✔ Annual day celebrations <br>
+            ✔ Team building events <br><br>
+            We ensure a seamless and premium professional experience.
+        </p>
+        <br><button onclick="showPage('home')">⬅ Back to Home</button>
+    </div>
+
+    <!-- BIRTHDAY PAGE -->
+    <div id="birthday" class="page" style="background:#fff3cd;">
+        <h1 style="color:#cc8a00;">🎉 Birthday Party Planning</h1>
+        <p>
+            ✔ Theme-based decorations <br>
+            ✔ Kids entertainment & games <br>
+            ✔ Cake table decoration <br>
+            ✔ Balloons & lighting <br>
+            ✔ DJs & music <br><br>
+            Make your birthday unforgettable with us!
+        </p>
+        <br><button onclick="showPage('home')">⬅ Back to Home</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>Contact Us</h2>
+        <p>Email: rainbow.events@mail.com</p>
+        <p>Phone: +91 90000 12345</p>
+        <p>© 2025 Rainbow Events</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function showPage(pageID) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+
+            // Show selected page
+            document.getElementById(pageID).style.display = 'block';
+
+            // Scroll to top
+            window.scrollTo(0,0);
+        }
+    </script>
+
+</body>
+</html>
